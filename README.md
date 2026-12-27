@@ -1,13 +1,13 @@
 # Financial Impact Analysis of Supply Chain — SQL, PowerPoint and Power BI
 > ### Part 1 - SQL Analysis  
 > ### Part 2 - Power BI Dashboard
-> ###### And a PowerPoint Presentation of the Project  
+> And a PowerPoint Presentation of the Project  
 
 ---
 
-A data analytics project analyzing a multi-table supply chain dataset across sales performance, product profitability, supplier evaluation, delivery efficiency, and shipping cost impact. All analysis was performed in MySQL using a structured 4-table relational database covering 98,000+ order records.
+A data analytics project analyzing a multi-table supply chain dataset across sales performance, product profitability, supplier evaluation, delivery efficiency, and shipping cost impact. All analysis was performed in SQL using a structured 4-table relational database covering 98,000+ order records with a Power BI dashboard.
 
-Every query in this project is annotated with its business question and the finding it produced — making the SQL file readable as both code and analysis documentation.
+Every query in this project is annotated with its business question and the finding it produced, making the SQL file readable as both code and analysis documentation.
 
 ---
 
