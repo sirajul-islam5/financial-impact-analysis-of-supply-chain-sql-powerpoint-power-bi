@@ -191,7 +191,7 @@ The final phase of this project turns the SQL analysis into an interactive Power
 
 ### Data Model
 
-![Power BI Data Model](Images/13_data_model_View.png)
+![Power BI Data Model](Images/13_data_model_view.png)
 
 The model uses four related tables, with `orders` as the central fact table. All relationships are one-to-many, so filters flow cleanly from the dimension tables down to the transactions.
 
