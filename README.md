@@ -1,7 +1,7 @@
 # Financial Impact Analysis of Supply Chain — SQL, PowerPoint and Power BI
 > ### Part 1 - SQL Analysis  
 > ### Part 2 - Power BI Dashboard
-> And a PowerPoint Presentation of the Project  
+> with a PowerPoint Presentation 
 
 ---
 
