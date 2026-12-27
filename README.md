@@ -1,7 +1,7 @@
 # Financial Impact Analysis of Supply Chain — SQL, PowerPoint and Power BI
-> ### Part 1 - SQL Analysis  
-> ### Part 2 - Power BI Dashboard
-> with a PowerPoint Presentation 
+> ### Part 1 - SQL Analysis   
+> ### Part 2.1 - Power BI Dashboard
+> ### Part 2.2 - PowerPoint Presentation  
 
 ---
 
@@ -11,65 +11,65 @@ Every query in this project is annotated with its business question and the find
 
 ---
 
-## SQL Analysis (Part 1)
+# SQL Analysis (Part 1)
 
 ### 1. Customer Type & Industry Revenue
-![SQL Analysis - Customer Type and Industry Revenue](Images/sql_screenshot_1.png)
+![SQL Analysis - Customer Type and Industry Revenue](Images/01_sql_screenshot_1.png)
 
 These queries join the `customers` and `orders` tables on `Customer_ID` and aggregate sales with `SUM()`, grouped first by customer type and then by industry. Results are sorted in descending order to rank each group. Institutional customers generate the most revenue among customer types. By industry, Automotive ranks highest and Construction ranks lowest.
 
 ### 2. Regional Sales & Overall Business Performance
-![SQL Analysis - Regional Sales and Business Performance](Images/sql_screenshot_2.png)
+![SQL Analysis - Regional Sales and Business Performance](Images/02_sql_screenshot_2.png)
 
 The first query ranks US regions by total sales, showing South and Midwest as the top two and Northeast as the lowest. The second query summarizes overall performance using `COUNT()`, `MAX()`, `MIN()`, and `SUM()`. It returns 15,250 orders, a largest single sale of 88,720.19, a smallest of 6.30, and total sales of 118,005,124.31.
 
 ### 3. Product Category Revenue & Gross Profit
-![SQL Analysis - Product Categories and Gross Profit](Images/sql_screenshot_3.png)
+![SQL Analysis - Product Categories and Gross Profit](Images/03_sql_screenshot_3.png)
 
 Joining `orders` with `products`, the first query identifies the top three categories by revenue: Cleaning & Facility, Packaging, and Tools. The second query calculates gross profit per product as total sales minus total cost (`Quantity * unit_cost`). Multi-Pack Impact Wrench - 1089 lb delivers the highest gross profit.
 
 ### 4. Supplier Cost & Sales Analysis
-![SQL Analysis - Supplier Cost and Sales](Images/sql_screenshot_4.png)
+![SQL Analysis - Supplier Cost and Sales](Images/04_sql_screenshot_4.png)
 
 The first query joins `products` with `suppliers` to rank suppliers by the total unit cost of their products, with Titan Systems Inc. highest at 7,969.99. The second query uses a three-table join (`suppliers`, `products`, `orders`) to rank suppliers by sales generated. Midwest Manufacturing Co. leads in total sales, giving a clear view of both cost exposure and revenue contribution by supplier.
 
 ### 5. Delivery Status & Regional Delays
-![SQL Analysis - Delivery Status and Regional Delays](Images/sql_screenshot_5.png)
+![SQL Analysis - Delivery Status and Regional Delays](Images/05_sql_screenshot_5.png)
 
 The first query counts orders by `Delivery_Status` to show how reliably shipments arrive, with "On Time" being the most frequent status. The second query joins `customers` and `orders`, filters for delayed deliveries, and groups them by region. This helps pinpoint which customer regions experience the most delivery issues.
 
 ### 6. Products with the Highest Shipping Cost
-![SQL Analysis - Product Shipping Cost](Images/sql_screenshot_6.png)
+![SQL Analysis - Product Shipping Cost](Images/06_sql_screenshot_6.png)
 
 This query joins `products` with `orders` and sums `shipping_cost` per product, ranked in descending order. Multi-Pack Impact Wrench - 1089 lb has the highest total shipping cost at 168,180.31. Identifying high-cost products like this supports better logistics and pricing decisions.
 
 ### 7. Shipping Cost Categorization
-![SQL Analysis - Shipping Cost Categories](Images/sql_screenshot_7.png)
+![SQL Analysis - Shipping Cost Categories](Images/07_sql_screenshot_7.png)
 
 After profiling shipping costs with `AVG()`, `MAX()`, and `MIN()`, a `CASE` statement segments orders into High (700 or more), Low (200 or less), and Average shipping cost categories. Each category is summarized by order count and total sales. The Low category has the highest order volume but the lowest total sales, so it is the segment management should investigate first.
 
 ### 8. Product Category Sales Ranking
-![SQL Analysis - Product Category Sales](Images/sql_screenshot_8.png)
+![SQL Analysis - Product Category Sales](Images/08_sql_screenshot_8.png)
 
 This query joins `products` with `orders` and totals `sales_amount` by category, sorted from highest to lowest. Cleaning & Facility generates the highest sales amount, consistent with its top ranking in the earlier category revenue analysis. It confirms this category as a core revenue driver.
 
 ### 9. Core KPIs & Category Gross Profit
-![SQL Analysis - Core KPIs and Category Gross Profit](Images/sql_screenshot_9.png)
+![SQL Analysis - Core KPIs and Category Gross Profit](Images/09_sql_screenshot_9.png)
 
 The first two queries calculate the headline KPIs: total sales amount and total shipping cost, which comes to 6,262,727.64. The third query joins `products` with `orders` to compute gross profit per category (sales minus `unit_cost * Quantity`). Packaging ranks highest with a gross profit of 5,854,835.56.
 
 ### 10. Top City & Region by Performance
-![SQL Analysis - Top City and Region](Images/sql_screenshot_10.png)
+![SQL Analysis - Top City and Region](Images/10_sql_screenshot_10.png)
 
 The first query groups total sales by city, with Atlanta generating the highest sales amount. The second query uses a three-table join across `customers`, `orders`, and `products` to rank regions by gross profit. The South region delivers the highest gross profit, reinforcing its strong position in earlier regional sales results.
 
 ### 11. Products Requiring Management Review
-![SQL Analysis - Financial Impact by Category](Images/sql_screenshot_11.png)
+![SQL Analysis - Financial Impact by Category](Images/11_sql_screenshot_11.png)
 
 This query summarizes sales amount, quantity sold, and shipping cost for each product category, sorted in ascending order across all three metrics. Surfacing the weakest performers first makes underperformance easy to spot. Based on this financial impact view, Electrical products are the category management should investigate.
 
 ### 12. High-Sales Customer Segments vs. Shipping Cost
-![SQL Analysis - Customer Segments and Shipping Cost](Images/sql_screenshot_12.png)
+![SQL Analysis - Customer Segments and Shipping Cost](Images/12_sql_screenshot_12.png)
 
 The query joins `customers` with `orders` and compares total sales against total shipping cost for each customer type. Institutional customers rank highest in sales and also carry the highest shipping cost. This indicates a high-value segment where logistics costs may be eroding margins and are worth monitoring.
 
@@ -174,7 +174,7 @@ The query joins `customers` with `orders` and compares total sales against total
 ---
 ---
 
-# Power BI Dashboard (Part 2)
+# Power BI Dashboard (Part 2.1)
 
 The final phase of this project turns the SQL analysis into an interactive Power BI dashboard. It gives stakeholders a single view of sales performance, customer mix, and shipping cost, with slicers to drill into any region, supplier type, or state.
 
@@ -191,7 +191,7 @@ The final phase of this project turns the SQL analysis into an interactive Power
 
 ### Data Model
 
-![Power BI Data Model](Images/Data_Model_View.png)
+![Power BI Data Model](Images/13_Data_Model_View.png)
 
 The model uses four related tables, with `orders` as the central fact table. All relationships are one-to-many, so filters flow cleanly from the dimension tables down to the transactions.
 
@@ -212,7 +212,7 @@ The model uses four related tables, with `orders` as the central fact table. All
 
 ### Dashboard Preview
 
-![Regional Sales and Shipping Cost Analysis Dashboard](Images/Dashboard_Screenshot.png)
+![Regional Sales and Shipping Cost Analysis Dashboard](Images/14_Dashboard_Screenshot.png)
 
 **Interactive filters:** Region, Supplier_Type, and State. Every visual and KPI card responds to these slicers.
 
@@ -249,7 +249,57 @@ Tools (6.01M, 14.58%), Packaging (5.97M, 14.48%), and Cleaning & Facility (5.88M
 
 ---
 
-### Business Takeaways
+# PowerPoint Presentation (Part 2.2)  
+
+To go beyond the SQL scripts and the dashboard, I turned this project into an **8-slide PowerPoint presentation** that explains the findings in business-friendly language, from the data model to the main takeaways.
+
+### Slide Overview
+
+| Slide | Focus | Key Message |
+|-------|-------|-------------|
+| 1 | Title | SQL analysis + Power BI intelligence across four tables: customers, orders, products and suppliers |
+| 2 | Project Overview | $782.03M total sales carries $41.23M in shipping cost (about 5.3% of sales) |
+| 3 | Revenue by Region & Category | South leads regional sales ($217M); Northeast is the lowest ($156M) |
+| 4 | Customer Types | Revenue is balanced across five customer types, from 150M (Industrial) to 160M (Retail Chain) |
+| 5 | Shipping Costs by Industry | Hospitality ($4.59M) and Automotive ($4.49M) have the highest shipping costs |
+| 6 | Dataset Structure | A four-table model: Customers → Orders ← Products, with Suppliers linked to Products |
+| 7 | Project Summary 01 | SQL and Power BI findings side by side: Automotive has the highest industry sales, Construction the lowest, Atlanta is the top city, and South has the highest gross profit |
+| 8 | What I Learned | Working with business data, SQL JOINs and aggregates, business KPIs, and Power BI dashboards |
+
+### Slide Gallery
+
+<details>
+<summary><img src="https://img.shields.io/badge/Click%20to%20view%20all%208%20slides-red?style=for-the-badge" alt="Click to view all 8 slides"></summary>
+
+**Slide 1 — Title**
+![Slide 1](Images/15_slide_1.png)
+
+**Slide 2 — Project Overview**
+![Slide 2](Images/16_slide_2.png)
+
+**Slide 3 — Revenue by Region & Category**
+![Slide 3](Images/17_slide_3.png)
+
+**Slide 4 — Customer Types**
+![Slide 4](Images/18_slide_4.png)
+
+**Slide 5 — Shipping Costs by Industry**
+![Slide 5](Images/19_slide_5.png)
+
+**Slide 6 — Dataset Structure**
+![Slide 6](Images/20_slide_6.png)
+
+**Slide 7 — Project Summary 01**
+![Slide 7](Images/21_slide_7.png)
+
+**Slide 8 — What I Learned**
+![Slide 8](Images/22_slide_8.png)
+
+</details>
+
+---
+
+### Project Takeaways
 
 - **Core revenue drivers:** Tools, Packaging, and Cleaning & Facility should remain priorities for inventory, marketing, and supplier negotiation.
 - **Regional opportunity:** Northeast has the lowest sales. Targeted campaigns or sales coverage there could close the gap with other regions.
@@ -257,16 +307,7 @@ Tools (6.01M, 14.58%), Packaging (5.97M, 14.48%), and Cleaning & Facility (5.88M
 - **Logistics efficiency:** Shipping cost is proportional to sales across categories. The biggest savings potential lies in high-spend industries such as Hospitality and Automotive.
 - **Underperforming category:** Electrical has the lowest sales and the lowest shipping cost, so it deserves a review of demand, pricing, and margin.
 
----
-
-### How to Use
-
-1. Download the `.pbix` file and open it in Power BI Desktop.
-2. Use the **Region**, **Supplier_Type**, and **State** slicers at the top to filter the dashboard.
-3. Click any bar, slice, or funnel segment to cross-filter the other visuals.
-4. Select the same item again (or click blank space) to clear the highlight.
-
----
+--- 
 
 ## License
 
