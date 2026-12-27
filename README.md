@@ -264,7 +264,7 @@ To go beyond the SQL scripts and the dashboard, I turned this project into an **
 | 5 | Shipping Costs by Industry | Hospitality ($4.59M) and Automotive ($4.49M) have the highest shipping costs |
 | 6 | Dataset Structure | A four-table model: Customers → Orders ← Products, with Suppliers linked to Products |
 | 7 | Project Summary 01 | SQL and Power BI findings side by side: Automotive has the highest industry sales, Construction the lowest, Atlanta is the top city, and South has the highest gross profit |
-| 8 | What I Learned | Working with business data, SQL JOINs and aggregates, business KPIs, and Power BI dashboards |
+| 8 | Project Summary 02 | Working with business data, SQL JOINs and aggregates, business KPIs, and Power BI dashboards |
 
 ### Slide Gallery
 
